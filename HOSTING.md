@@ -119,14 +119,14 @@ it prints, or the [DNS](https://login.tailscale.com/admin/dns) and
 
 | Backend                               | Settings                                                                                   |
 | ------------------------------------- | ------------------------------------------------------------------------------------------ |
-| On Render (production)                | `PIPED_API_URL=https://<machine>.<tailnet>.ts.net`, `PIPED_KEY=<same as this .env>`        |
+| On Render (production)                | `PIPED_API_URL=off` (production Piped runs on phones, see sonare-piped-host/README.md), `PIPED_KEY=<the key the phones register with>` |
 | On this machine, Funnel on            | `PIPED_API_URL=http://localhost:8090`, `PIPED_LOCAL_PROXY_URL=http://localhost:8091`       |
 | On this machine, Funnel off           | `PIPED_API_URL=http://localhost:8090` (nothing else)                                       |
 | On another machine (Piped lives here) | `PIPED_API_URL=https://<machine>.<tailnet>.ts.net`, `PIPED_KEY=<same>`, no local proxy URL |
 
-If a Piped URL is saved on the backend's admin page, it overrides `PIPED_API_URL`. Update it
-or clear it too. Today's production address is `https://sonare-piped.tailb61775.ts.net`
-(`render.yaml`).
+Docker Piped on this PC is a dev option only. Production Piped runs on phones
+(sonare-piped-host/README.md). Set `PIPED_API_URL=off` in the backend to turn the laptop/PC
+Piped URL off.
 
 ## 4. Updating
 
